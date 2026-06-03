@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kukoon — First-Time Buyer Analysis · Jun 2025–Jun 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Text:ital@0;1&family=Work+Sans:wght@300;400;500;600;700&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --slate-dark:#2B3A42;--slate-mid:#4A6670;--slate-light:#7A9BAA;--slate-bg:#E8ECEE;--slate-card:#F4F7F8;
+    --white:#FFFFFF;--accent:#5C8FA0;--accent-warm:#C4805A;--green:#4A8C6F;--red:#A84444;
+    --green-light:#E8F5EE;--red-light:#F5E8E8;--border:#D0D9DC;
+    --text-primary:#2B3A42;--text-secondary:#4A6670;--text-muted:#7A9BAA;--ni:#8B6BAE;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Work Sans',sans-serif;background:#DDE3E6;color:var(--text-primary);font-size:14px;line-height:1.5;}
+
+  .report-header{background:var(--slate-dark);color:white;padding:40px 48px 36px;display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid var(--accent);}
+  .header-left h1{font-family:'DM Serif Text',serif;font-size:32px;font-weight:400;line-height:1.1;color:white;}
+  .header-left .subtitle{font-family:'Spline Sans Mono',monospace;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--slate-light);margin-top:6px;}
+  .header-right{text-align:right;}
+  .big-rev{font-family:'DM Serif Text',serif;font-size:42px;color:white;line-height:1;}
+  .rev-label{font-family:'Spline Sans Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--slate-light);margin-bottom:4px;}
+  .pill{display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600;letter-spacing:0.5px;font-family:'Spline Sans Mono',monospace;}
+  .pill-green{background:rgba(74,140,111,.25);color:#7DCCAA;}
+  .pill-red{background:rgba(168,68,68,.25);color:#E8928A;}
+  .pill-neutral{background:rgba(255,255,255,.12);color:rgba(255,255,255,.75);}
+  .pill-amber{background:rgba(196,128,90,.25);color:#E8B090;}
+
+  .report-body{max-width:1200px;margin:0 auto;padding:32px 24px 60px;}
+  .section{margin-bottom:36px;}
+  .section-title{font-family:'Spline Sans Mono',monospace;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--text-muted);margin-bottom:14px;display:flex;align-items:center;gap:12px;}
+  .section-title::after{content:'';flex:1;height:1px;background:var(--border);}
+
+  .cards-row{display:grid;gap:14px;}
+  .cards-4{grid-template-columns:repeat(4,1fr);}
+  .cards-3{grid-template-columns:repeat(3,1fr);}
+  .cards-2{grid-template-columns:repeat(2,1fr);}
+  .card{background:var(--white);border-radius:10px;padding:18px 20px;border:1px solid var(--border);}
+  .card-dark{background:var(--slate-dark);color:white;border-color:transparent;}
+  .card-label{font-family:'Spline Sans Mono',monospace;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-muted);margin-bottom:6px;}
+  .card-dark .card-label{color:rgba(255,255,255,.55);}
+  .card-value{font-family:'DM Serif Text',serif;font-size:26px;color:var(--slate-dark);line-height:1.1;margin-bottom:4px;}
+  .card-dark .card-value{color:white;}
+  .card-sub{font-size:12px;color:var(--text-muted);display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+  .card-dark .card-sub{color:rgba(255,255,255,.6);}
+  .card-mom{font-size:11px;margin-top:5px;padding-top:5px;border-top:1px solid var(--border);color:var(--text-muted);}
+  .card-dark .card-mom{border-top-color:rgba(255,255,255,.15);}
+  .delta-up{color:var(--green);font-weight:600;}
+  .delta-dn{color:var(--red);font-weight:600;}
+  .delta-flat{color:var(--text-muted);font-weight:600;}
+
+  .wide-card{background:white;border:1px solid var(--border);border-radius:10px;overflow:hidden;}
+  .wide-card-header{background:var(--slate-dark);color:white;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;}
+  .wide-card-header h3{font-family:'DM Serif Text',serif;font-size:17px;font-weight:400;}
+  .wide-card-body{padding:20px;}
+
+  /* MOM STRIP */
+  .mom-strip{display:grid;grid-template-columns:repeat(5,1fr);gap:0;background:white;border:1px solid var(--border);border-radius:10px;overflow:hidden;}
+  .mom-cell{padding:16px 18px;border-right:1px solid var(--border);}
+  .mom-cell:last-child{border-right:none;}
+  .mom-label{font-family:'Spline Sans Mono',monospace;font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-muted);margin-bottom:8px;}
+  .mom-row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:3px;}
+  .mom-period{font-size:10px;color:var(--text-muted);}
+  .mom-val{font-size:13px;font-weight:600;color:var(--text-primary);}
+  .mom-badge{display:inline-block;margin-top:6px;font-family:'Spline Sans Mono',monospace;font-size:11px;font-weight:600;padding:3px 8px;border-radius:12px;}
+  .mom-badge.up{background:var(--green-light);color:var(--green);}
+  .mom-badge.dn{background:var(--red-light);color:var(--red);}
+  .mom-badge.flat{background:var(--slate-bg);color:var(--text-muted);}
+
+  /* TABLE */
+  table{width:100%;border-collapse:collapse;font-size:13px;}
+  thead tr{background:var(--slate-bg);}
+  thead th{font-family:'Spline Sans Mono',monospace;font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-muted);padding:9px 12px;text-align:left;font-weight:500;border-bottom:1px solid var(--border);}
+  thead th.num{text-align:right;}
+  tbody tr{border-bottom:1px solid var(--border);}
+  tbody tr:last-child{border-bottom:none;}
+  tbody tr:hover{background:var(--slate-card);}
+  tbody td{padding:9px 12px;color:var(--text-primary);}
+  tbody td.num{text-align:right;font-variant-numeric:tabular-nums;}
+  tbody td.bold{font-weight:600;}
+  tfoot tr{border-top:2px solid var(--slate-dark);}
+  tfoot td{padding:10px 12px;font-weight:600;color:var(--slate-dark);font-size:13px;}
+  tfoot td.num{text-align:right;}
+  .row-ni td{background:rgba(139,107,174,.07);}
+  .row-subtotal td{background:var(--slate-bg);font-weight:600;font-size:12px;color:var(--text-secondary);}
+  .row-subtotal td.num{text-align:right;}
+  .row-highlight td{background:#FDF5E6;}
+
+  /* BAR */
+  .bar-chart{display:flex;flex-direction:column;gap:10px;}
+  .bar-row{display:flex;align-items:center;gap:12px;}
+  .bar-label{width:100px;font-size:12px;color:var(--text-secondary);text-align:right;flex-shrink:0;}
+  .bar-track{flex:1;height:20px;background:var(--slate-bg);border-radius:4px;overflow:hidden;}
+  .bar-fill{height:100%;border-radius:4px;}
+  .bar-value{width:80px;font-size:12px;font-weight:600;color:var(--text-primary);flex-shrink:0;}
+  .bar-pct{width:40px;font-size:11px;color:var(--text-muted);flex-shrink:0;text-align:right;}
+
+  .split-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .nc-rc-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+
+  /* MARKET 3-COL */
+  .market3{display:grid;grid-template-columns:2fr 1px 1fr 1px 2fr;background:white;border:1px solid var(--border);border-radius:10px;overflow:hidden;}
+  .m-divider{background:var(--border);}
+  .m-col{padding:20px 22px;}
+  .m-title{font-family:'DM Serif Text',serif;font-size:19px;color:var(--slate-dark);margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;}
+  .m-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .m-stat-lbl{font-family:'Spline Sans Mono',monospace;font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-muted);margin-bottom:2px;}
+  .m-stat-val{font-size:15px;font-weight:600;color:var(--slate-dark);}
+  .m-stat-sub{font-size:11px;color:var(--text-muted);}
+  .ni-badge{background:rgba(139,107,174,.15);color:var(--ni);border:1px solid rgba(139,107,174,.3);padding:2px 8px;border-radius:10px;font-size:10px;font-family:'Spline Sans Mono',monospace;font-weight:600;}
+
+  /* JOURNEY */
+  .journey-card{background:white;border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:12px;}
+  .journey-card:last-child{margin-bottom:0;}
+  .journey-header{background:var(--slate-dark);color:white;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;}
+  .journey-name{font-family:'DM Serif Text',serif;font-size:16px;font-weight:400;}
+  .journey-body{padding:16px 20px;}
+  .journey-step{display:flex;gap:14px;align-items:flex-start;margin-bottom:8px;}
+  .journey-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;margin-top:5px;}
+  .journey-step-title{font-size:13px;font-weight:600;color:var(--text-primary);}
+  .journey-step-meta{font-size:11px;color:var(--text-muted);margin-top:1px;}
+  .journey-gap{font-family:'Spline Sans Mono',monospace;font-size:10px;color:var(--text-muted);padding-left:24px;margin:-2px 0 8px;letter-spacing:.5px;}
+
+  /* KLAV BAR */
+  .klav-bar{background:var(--slate-bg);border-radius:8px;height:28px;overflow:hidden;display:flex;margin:12px 0 8px;}
+  .klav-seg{height:100%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:white;font-family:'Spline Sans Mono',monospace;letter-spacing:0.5px;}
+
+  /* BANNERS */
+  .warn{background:#FDF5E6;border:1px solid #E8C87A;border-radius:8px;padding:10px 14px;font-size:12px;color:#7A5A1A;margin-top:10px;display:flex;gap:8px;align-items:flex-start;}
+  .info{background:#EEF4F7;border:1px solid #A8C4CE;border-radius:8px;padding:10px 14px;font-size:12px;color:#2B3A42;margin-top:10px;display:flex;gap:8px;align-items:flex-start;}
+  .ok{background:var(--green-light);border:1px solid #9FD4B8;border-radius:8px;padding:10px 14px;font-size:12px;color:#2A5A40;margin-top:10px;display:flex;gap:8px;align-items:flex-start;}
+
+  .tag{background:var(--slate-bg);padding:2px 8px;border-radius:10px;font-size:10px;font-family:'Spline Sans Mono',monospace;color:var(--text-secondary);}
+
+  .report-footer{background:var(--slate-dark);color:rgba(255,255,255,.4);text-align:center;padding:18px;font-family:'Spline Sans Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="report-header">
+  <div class="header-left">
+    <div class="subtitle">kukoon — first-time buyer analysis</div>
+    <h1>First-Time Buyer<br>Deep Dive Report</h1>
+  </div>
+  <div class="header-right">
+    <div class="rev-label">Estimated first-time buyers (12 months)</div>
+    <div class="big-rev">82,315</div>
+    <div style="margin-top:8px;display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;">
+      <span class="pill pill-neutral">74.9% of all customers</span>
+      <span class="pill pill-amber">⚠ Only 25.1% return</span>
+      <span class="pill pill-neutral">Jun 2025 – Jun 2026 · Shopify</span>
+    </div>
+  </div>
+</div>
+
+<div class="report-body">
+
+  <!-- SNAPSHOT STRIP -->
+  <div class="section">
+    <div class="section-title">12-Month Snapshot</div>
+    <div class="mom-strip" style="margin-bottom:14px;">
+      <div class="mom-cell">
+        <div class="mom-label">Gross Sales</div>
+        <div class="mom-row"><span class="mom-period">12m</span><span class="mom-val">£21.07M</span></div>
+        <div class="mom-row"><span class="mom-period">Orders</span><span class="mom-val">133,388</span></div>
+        <div><span class="mom-badge up">↑ AOV £136.63</span></div>
+      </div>
+      <div class="mom-cell">
+        <div class="mom-label">Total Customers</div>
+        <div class="mom-row"><span class="mom-period">All</span><span class="mom-val">109,923</span></div>
+        <div class="mom-row"><span class="mom-period">Returning</span><span class="mom-val">27,608</span></div>
+        <div><span class="mom-badge flat">25.1% return rate</span></div>
+      </div>
+      <div class="mom-cell">
+        <div class="mom-label">First-Time Buyers</div>
+        <div class="mom-row"><span class="mom-period">Est.</span><span class="mom-val">82,315</span></div>
+        <div class="mom-row"><span class="mom-period">Share</span><span class="mom-val">74.9%</span></div>
+        <div><span class="mom-badge dn">↓ Retention gap</span></div>
+      </div>
+      <div class="mom-cell">
+        <div class="mom-label">Mobile vs Desktop</div>
+        <div class="mom-row"><span class="mom-period">Mobile CR</span><span class="mom-val">1.17%</span></div>
+        <div class="mom-row"><span class="mom-period">Desktop CR</span><span class="mom-val">2.47%</span></div>
+        <div><span class="mom-badge dn">↓ 2× gap</span></div>
+      </div>
+      <div class="mom-cell">
+        <div class="mom-label">Nov 2025 Peak</div>
+        <div class="mom-row"><span class="mom-period">Orders</span><span class="mom-val">29,111</span></div>
+        <div class="mom-row"><span class="mom-period">FTBs est.</span><span class="mom-val">20,329</span></div>
+        <div><span class="mom-badge flat">22% of annual vol.</span></div>
+      </div>
+    </div>
+    <div class="info">ℹ️ First-time buyer count derived from total customers minus returning customers. 82,315 is an estimate — directionally accurate. The 75% single-purchase rate is the most important commercial challenge: three in four buyers never come back.</div>
+  </div>
+
+  <!-- FTB PERFORMANCE -->
+  <div class="section">
+    <div class="section-title">FTB Performance — Acquisition &amp; Conversion</div>
+    <div class="cards-row cards-4" style="margin-bottom:14px;">
+      <div class="card card-dark">
+        <div class="card-label">FTB orders (est.)</div>
+        <div class="card-value">~100k</div>
+        <div class="card-sub">74.9% of all 133,388 orders</div>
+        <div class="card-mom">Nov peak: 20,329 new buyers in one month</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Mobile sessions</div>
+        <div class="card-value">8.16M</div>
+        <div class="card-sub">88.3% of all sessions</div>
+        <div class="card-mom">Conversion rate: <span class="delta-dn">1.17%</span></div>
+      </div>
+      <div class="card">
+        <div class="card-label">Desktop sessions</div>
+        <div class="card-value">931k</div>
+        <div class="card-sub">10.1% of sessions</div>
+        <div class="card-mom">Conversion rate: <span class="delta-up">2.47% — 2× mobile</span></div>
+      </div>
+      <div class="card">
+        <div class="card-label">Google Search</div>
+        <div class="card-value">45,287</div>
+        <div class="card-sub">orders · £6.74M revenue</div>
+        <div class="card-mom">34% of attributable orders</div>
+      </div>
+    </div>
+    <div class="cards-row cards-4">
+      <div class="card">
+        <div class="card-label">Social (Meta)</div>
+        <div class="card-value">~9,300</div>
+        <div class="card-sub">Facebook + Instagram orders</div>
+        <div class="card-mom">£1.42M revenue · 7% share</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Cashback / deals</div>
+        <div class="card-value">~2,820</div>
+        <div class="card-sub">Hotukdeals, TopCashback, Quidco</div>
+        <div class="card-mom">Lower LTV · £453k</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Unattributed</div>
+        <div class="card-value">76,486</div>
+        <div class="card-sub">no referrer recorded</div>
+        <div class="card-mom"><span class="delta-dn">57% of orders — data gap</span></div>
+      </div>
+      <div class="card">
+        <div class="card-label">Bing Search</div>
+        <div class="card-value">1,740</div>
+        <div class="card-sub">orders · £289k revenue</div>
+        <div class="card-mom">1.3% share · high intent</div>
+      </div>
+    </div>
+    <div class="warn">⚠️ <strong>Attribution gap:</strong> 57% of orders have no referrer. Suspected causes: social traffic via apps, email links without UTM tags, direct brand searches. Improving UTM hygiene and adding a post-purchase "how did you hear about us?" survey are priority fixes.</div>
+  </div>
+
+  <!-- MARKET SPLIT -->
+  <div class="section">
+    <div class="section-title">Market Split — GB · Northern Ireland · Republic of Ireland</div>
+    <div class="market3">
+      <div class="m-col">
+        <div class="m-title">🏴󠁧󠁢󠁥󠁮󠁧󠁿 Great Britain <span class="pill pill-neutral" style="background:#E8ECEE;color:#4A6670;font-size:10px;">40% of orders</span></div>
+        <div class="m-grid">
+          <div>
+            <div class="m-stat-lbl">Orders (12m)</div>
+            <div class="m-stat-val">53,306</div>
+            <div class="m-stat-sub">Eng 44,839 · Sco 5,946 · Wal 2,521</div>
+          </div>
+          <div>
+            <div class="m-stat-lbl">Blended AOV</div>
+            <div class="m-stat-val">~£127</div>
+          </div>
+          <div>
+            <div class="m-stat-lbl">Gross Sales</div>
+            <div class="m-stat-val">£7.92M</div>
+          </div>
+          <div>
+            <div class="m-stat-lbl">Return Rate (Dec–Jun)</div>
+            <div class="m-stat-val" style="color:var(--red);">18.3%</div>
+            <div class="m-stat-sub">Lowest loyalty of 3 markets</div>
+          </div>
+        </div>
+      </div>
+      <div class="m-divider"></div>
+      <div class="m-col" style="background:rgba(139,107,174,.04);">
+        <div class="m-title" style="color:var(--ni);">🏴 Northern Ireland <span class="ni-badge">Broken out</span></div>
+        <div class="m-grid">
+          <div>
+            <div class="m-stat-lbl">Orders (12m)</div>
+            <div class="m-stat-val" style="color:var(--ni);">13,419</div>
+            <div class="m-stat-sub">10% of total</div>
+          </div>
+          <div>
+            <div class="m-stat-lbl">AOV</div>
+            <div class="m-stat-val">£119.38</div>
+            <div class="m-stat-sub">Lowest of 3 markets</div>
+          </div>
+          <div>
+            <div class="m-stat-lbl">Gross Sales</div>
+            <div class="m-stat-val" style="color:var(--ni);">£1.87M</div>
+          </div>
+          <div>
+            <div class="m-stat-lbl">Return Rate (Dec–Jun)</div>
+            <div class="m-stat-val" style="color:var(--green);">37.6% ★</div>
+            <div class="m-stat-sub">Highest loyalty — 2× GB</div>
+          </div>
+        </div>
+      </div>
+      <div class="m-divider"></div>
+      <div class="m-col">
+        <div class="m-title">🇮🇪 Republic of Ireland <span class="pill pill-neutral" style="background:#E8ECEE;color:#4A6670;font-size:10px;">42% of orders</span></div>
+        <div class="m-grid">
+          <div>
+            <div class="m-stat-lbl">Orders (12m)</div>
+            <div class="m-stat-val">55,640</div>
+            <div class="m-stat-sub">Co-primary market</div>
+          </div>
+          <div>
+            <div class="m-stat-lbl">AOV</div>
+            <div class="m-stat-val" style="color:var(--green);">£153.02 ★</div>
+            <div class="m-stat-sub">+21% above GB</div>
+          </div>
+          <div>
+            <div class="m-stat-lbl">Gross Sales</div>
+            <div class="m-stat-val" style="color:var(--green);">£9.69M</div>
+            <div class="m-stat-sub">46% of total revenue</div>
+          </div>
+          <div>
+            <div class="m-stat-lbl">Return Rate (Dec–Jun)</div>
+            <div class="m-stat-val" style="color:var(--green);">33.9%</div>
+            <div class="m-stat-sub">Strong loyalty + highest AOV</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:14px;">
+      <div class="wide-card">
+        <div class="wide-card-header">
+          <h3>Full Regional Breakdown — Jun 2025 – Jun 2026</h3>
+          <span style="font-family:'Spline Sans Mono',monospace;font-size:11px;color:rgba(255,255,255,.6);">Source: ShopifyQL billing_region</span>
+        </div>
+        <div class="wide-card-body" style="padding:0;">
+          <table>
+            <thead>
+              <tr>
+                <th>Region</th><th class="num">Orders</th><th class="num">Gross Sales</th><th class="num">AOV</th><th class="num">Customers</th><th class="num">Return Rate (Dec–Jun)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="bold">England</td><td class="num">44,839</td><td class="num">£6,686,970</td><td class="num">£128.78</td><td class="num">38,933</td><td class="num">18.3%</td></tr>
+              <tr><td class="bold">Scotland</td><td class="num">5,946</td><td class="num">£873,288</td><td class="num">£127.94</td><td class="num">5,142</td><td class="num">~20%</td></tr>
+              <tr><td class="bold">Wales</td><td class="num">2,521</td><td class="num">£361,751</td><td class="num">£124.27</td><td class="num">2,238</td><td class="num">~18%</td></tr>
+              <tr class="row-subtotal"><td>GB Subtotal</td><td class="num">53,306</td><td class="num">£7,922,009</td><td class="num">~£127</td><td class="num">46,313</td><td class="num">18.3%</td></tr>
+              <tr class="row-ni">
+                <td class="bold" style="color:var(--ni);">🏴 Northern Ireland &nbsp;<span class="ni-badge">Broken out</span></td>
+                <td class="num bold" style="color:var(--ni);">13,419</td><td class="num">£1,874,205</td><td class="num">£119.38</td>
+                <td class="num">10,810</td>
+                <td class="num" style="color:var(--green);font-weight:600;">37.6% ★</td>
+              </tr>
+              <tr class="row-subtotal"><td>UK Total (GB + NI)</td><td class="num">66,725</td><td class="num">£9,796,214</td><td class="num">~£126</td><td class="num">57,123</td><td class="num">—</td></tr>
+              <tr><td class="bold">Dublin</td><td class="num">14,608</td><td class="num">£2,559,769</td><td class="num">£154.36</td><td class="num">12,056</td><td class="num">33.9%</td></tr>
+              <tr><td class="bold">Cork</td><td class="num">7,096</td><td class="num">£1,223,377</td><td class="num">£151.61</td><td class="num">5,799</td><td class="num">36.6%</td></tr>
+              <tr><td class="bold">Kildare</td><td class="num">3,367</td><td class="num">£606,779</td><td class="num">£157.93</td><td class="num">2,717</td><td class="num">38.8%</td></tr>
+              <tr><td class="bold">Galway</td><td class="num">3,040</td><td class="num">£536,948</td><td class="num">£155.12</td><td class="num">2,427</td><td class="num">37.8%</td></tr>
+              <tr><td class="bold">Meath</td><td class="num">2,819</td><td class="num">£493,694</td><td class="num">£153.82</td><td class="num">2,286</td><td class="num">38.8%</td></tr>
+              <tr><td class="bold">Wicklow</td><td class="num">2,157</td><td class="num">£385,833</td><td class="num">£157.87</td><td class="num">1,783</td><td class="num">—</td></tr>
+              <tr><td class="bold">Limerick</td><td class="num">2,274</td><td class="num">£380,353</td><td class="num">£147.02</td><td class="num">1,819</td><td class="num">—</td></tr>
+              <tr><td class="bold">Kerry</td><td class="num">1,526</td><td class="num">£287,295</td><td class="num">£164.79</td><td class="num">1,243</td><td class="num">—</td></tr>
+              <tr><td class="bold">Tipperary</td><td class="num">1,803</td><td class="num">£321,227</td><td class="num">£155.69</td><td class="num">1,479</td><td class="num">—</td></tr>
+              <tr><td class="bold">Wexford</td><td class="num">1,665</td><td class="num">£286,412</td><td class="num">£150.27</td><td class="num">1,376</td><td class="num">—</td></tr>
+              <tr><td class="bold">Clare</td><td class="num">1,662</td><td class="num">£296,829</td><td class="num">£156.84</td><td class="num">1,328</td><td class="num">—</td></tr>
+              <tr><td class="bold">Donegal</td><td class="num">1,611</td><td class="num">£269,521</td><td class="num">£147.41</td><td class="num">1,313</td><td class="num">—</td></tr>
+              <tr><td class="bold">Waterford</td><td class="num">1,537</td><td class="num">£257,232</td><td class="num">£147.11</td><td class="num">1,244</td><td class="num">—</td></tr>
+              <tr><td class="bold">Mayo</td><td class="num">1,519</td><td class="num">£254,457</td><td class="num">£147.87</td><td class="num">1,229</td><td class="num">—</td></tr>
+              <tr><td class="bold">Louth</td><td class="num">1,480</td><td class="num">£239,549</td><td class="num">£143.00</td><td class="num">1,216</td><td class="num">—</td></tr>
+              <tr><td class="bold">Kilkenny</td><td class="num">1,150</td><td class="num">£200,402</td><td class="num">£152.32</td><td class="num">953</td><td class="num">—</td></tr>
+              <tr><td class="bold">Other ROI counties</td><td class="num">6,526</td><td class="num">~£981,248</td><td class="num">~£150</td><td class="num">~5,140</td><td class="num">—</td></tr>
+              <tr class="row-subtotal"><td>Republic of Ireland Total</td><td class="num">55,640</td><td class="num">£9,690,000</td><td class="num">£153.02</td><td class="num">45,328</td><td class="num">33.9%</td></tr>
+            </tbody>
+            <tfoot>
+              <tr><td class="bold">Grand Total</td><td class="num bold">122,365</td><td class="num bold">£19.49M</td><td class="num bold">—</td><td class="num bold">102,451</td><td class="num bold">25.1%</td></tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="info">ℹ️ <strong>Ireland (ROI + NI) accounts for 52% of all orders.</strong> NI has the lowest AOV (£119) but is the most loyal market at 37.6% returning — almost double GB. ROI has both the highest AOV and strong loyalty. Both markets warrant dedicated strategy and budget allocation.</div>
+  </div>
+
+  <!-- NEW vs RETURNING -->
+  <div class="section">
+    <div class="section-title">Customer Type Split</div>
+    <div class="nc-rc-grid">
+      <div class="wide-card">
+        <div class="wide-card-header">
+          <h3>🆕 First-Time Buyers</h3>
+          <span class="pill pill-neutral" style="background:rgba(255,255,255,.15);">~82,315 customers · 74.9%</span>
+        </div>
+        <div class="wide-card-body">
+          <div class="cards-row cards-3">
+            <div>
+              <div class="card-label">Est. Revenue</div>
+              <div style="font-family:'DM Serif Text',serif;font-size:22px;color:var(--slate-dark);">~£15.8M</div>
+              <div style="font-size:12px;color:var(--text-muted);">~75% of gross sales</div>
+              <div style="font-size:11px;color:var(--text-muted);margin-top:3px;">Most revenue comes from first purchases</div>
+            </div>
+            <div>
+              <div class="card-label">FTB AOV (Nov proxy)</div>
+              <div style="font-family:'DM Serif Text',serif;font-size:22px;color:var(--slate-dark);">~£136</div>
+              <div style="font-size:12px;color:var(--text-muted);">Blended 12-month AOV</div>
+              <div style="font-size:11px;color:var(--text-muted);margin-top:3px;">Nov peak AOV: £146.57</div>
+            </div>
+            <div>
+              <div class="card-label">Top entry product</div>
+              <div style="font-family:'DM Serif Text',serif;font-size:22px;color:var(--slate-dark);">Zoe</div>
+              <div style="font-size:12px;color:var(--text-muted);">Washable Flatwoven Beige</div>
+              <div style="font-size:11px;color:var(--text-muted);margin-top:3px;">1,844 orders in Nov alone</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="wide-card">
+        <div class="wide-card-header" style="background:var(--slate-mid);">
+          <h3>🔁 Returning Customers</h3>
+          <span class="pill pill-neutral" style="background:rgba(255,255,255,.15);">27,608 customers · 25.1%</span>
+        </div>
+        <div class="wide-card-body">
+          <div class="cards-row cards-3">
+            <div>
+              <div class="card-label">Est. Revenue</div>
+              <div style="font-family:'DM Serif Text',serif;font-size:22px;color:var(--slate-dark);">~£5.3M</div>
+              <div style="font-size:12px;color:var(--text-muted);">~25% of gross sales</div>
+              <div style="font-size:11px;color:var(--text-muted);margin-top:3px;">Apr 2026 returning rate: 31.2%</div>
+            </div>
+            <div>
+              <div class="card-label">Return rate trend</div>
+              <div style="font-family:'DM Serif Text',serif;font-size:22px;color:var(--green);">↑</div>
+              <div style="font-size:12px;color:var(--text-muted);">Jun 25: 26.6% → May 26: 30.8%</div>
+              <div style="font-size:11px;color:var(--text-muted);margin-top:3px;">Positive trajectory</div>
+            </div>
+            <div>
+              <div class="card-label">Nov cohort return rate</div>
+              <div style="font-family:'DM Serif Text',serif;font-size:22px;color:var(--red);">~16%</div>
+              <div style="font-size:12px;color:var(--text-muted);">vs 25.1% annual avg</div>
+              <div style="font-size:11px;color:var(--red);margin-top:3px;">−9pts below average</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ACQUISITION CHANNELS -->
+  <div class="section">
+    <div class="section-title">Acquisition Channels — 12-Month Order Split</div>
+    <div class="split-row">
+      <div class="wide-card">
+        <div class="wide-card-header">
+          <h3>Channel Allocation</h3>
+          <span style="font-family:'Spline Sans Mono',monospace;font-size:11px;color:rgba(255,255,255,.6);">Total: 133,388 orders</span>
+        </div>
+        <div class="wide-card-body">
+          <div class="bar-chart">
+            <div class="bar-row"><div class="bar-label">Direct / None</div><div class="bar-track"><div class="bar-fill" style="width:57%;background:var(--slate-dark);"></div></div><div class="bar-value">76,486</div><div class="bar-pct">57.3%</div></div>
+            <div class="bar-row"><div class="bar-label">Google Search</div><div class="bar-track"><div class="bar-fill" style="width:34%;background:var(--accent);"></div></div><div class="bar-value">45,287</div><div class="bar-pct">33.9%</div></div>
+            <div class="bar-row"><div class="bar-label">Facebook</div><div class="bar-track"><div class="bar-fill" style="width:3.5%;background:#3b5998;"></div></div><div class="bar-value">4,637</div><div class="bar-pct">3.5%</div></div>
+            <div class="bar-row"><div class="bar-label">Instagram</div><div class="bar-track"><div class="bar-fill" style="width:3.5%;background:var(--accent-warm);"></div></div><div class="bar-value">4,686</div><div class="bar-pct">3.5%</div></div>
+            <div class="bar-row"><div class="bar-label">Cashback/Deals</div><div class="bar-track"><div class="bar-fill" style="width:2.1%;background:var(--slate-light);"></div></div><div class="bar-value">~2,821</div><div class="bar-pct">2.1%</div></div>
+            <div class="bar-row"><div class="bar-label">Bing</div><div class="bar-track"><div class="bar-fill" style="width:1.3%;background:#BDCDD4;"></div></div><div class="bar-value">1,740</div><div class="bar-pct">1.3%</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="wide-card">
+        <div class="wide-card-header"><h3>Five FTB Segments</h3></div>
+        <div class="wide-card-body" style="padding:0;">
+          <table>
+            <thead><tr><th>Segment</th><th class="num">Est. Customers</th><th class="num">LTV</th><th>Priority action</th></tr></thead>
+            <tbody>
+              <tr><td class="bold">🔍 Search-Driven Intent</td><td class="num">~43,000</td><td class="num"><span class="delta-up">High</span></td><td>Protect Google · long-tail keywords</td></tr>
+              <tr><td class="bold">📱 Social Browser</td><td class="num">~9,000</td><td class="num"><span class="delta-flat">Medium</span></td><td>Retargeting sequence · social proof</td></tr>
+              <tr><td class="bold">🏷️ Deal Seeker</td><td class="num">~2,500</td><td class="num"><span class="delta-dn">Low</span></td><td>Cap cashback · loyalty programme</td></tr>
+              <tr><td class="bold">🇮🇪 Irish First-Timer</td><td class="num">~45,328</td><td class="num"><span class="delta-up">Very High</span></td><td>Dedicated ROI budget + creative</td></tr>
+              <tr><td class="bold">🛍️ Black Friday FTB</td><td class="num">~20,329</td><td class="num"><span class="delta-flat">Low–Med</span></td><td>Dec retention flow — critical window</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRODUCTS -->
+  <div class="section">
+    <div class="section-title">What First-Time Buyers Purchase — Top 12 (Nov 2025 proxy)</div>
+    <div class="wide-card">
+      <div class="wide-card-header">
+        <h3>Top Entry Products</h3>
+        <span style="font-family:'Spline Sans Mono',monospace;font-size:11px;color:rgba(255,255,255,.6);">Rug Underlay excluded — add-on, not primary purchase</span>
+      </div>
+      <div class="wide-card-body" style="padding:0;">
+        <table>
+          <thead>
+            <tr><th>#</th><th>Product</th><th class="num">Nov Orders</th><th class="num">Nov Revenue</th><th>Category</th><th>Signal</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td class="bold">Zoe — Flatwoven Washable Distressed Beige</td><td class="num">1,844</td><td class="num">£366,526</td><td>Washable flatwoven</td><td><span class="delta-up">★ #1 entry rug</span></td></tr>
+            <tr><td>2</td><td class="bold">Faro — Flatwoven Washable Terracotta/Green Boho</td><td class="num">1,412</td><td class="num">£234,255</td><td>Washable flatwoven</td><td><span class="delta-up">★ #2 entry rug</span></td></tr>
+            <tr><td>3</td><td class="bold">Margot — Flatwoven Washable Vintage Ivory</td><td class="num">744</td><td class="num">£148,427</td><td>Washable flatwoven</td><td>High AOV gateway</td></tr>
+            <tr><td>4</td><td class="bold">Rowe — Distressed Terracotta Washable Rustic</td><td class="num">466</td><td class="num">£61,653</td><td>Washable</td><td>Strong terracotta demand</td></tr>
+            <tr><td>5</td><td class="bold">Grace — Distressed Abstract Beige</td><td class="num">462</td><td class="num">£63,670</td><td>Abstract / distressed</td><td>Neutral palette</td></tr>
+            <tr><td>6</td><td class="bold">Elsie — Soft Washable Vintage Greige</td><td class="num">408</td><td class="num">£83,473</td><td>Soft washable</td><td>Premium first buy</td></tr>
+            <tr><td>7</td><td class="bold">Boucle — Rustic Jute Sisal Brown Natural</td><td class="num">385</td><td class="num">£74,368</td><td>Natural / jute</td><td>Natural segment leader</td></tr>
+            <tr><td>8</td><td class="bold">Moonshine — Modern Soft Grey/Gold Abstract</td><td class="num">377</td><td class="num">£76,713</td><td>Abstract / modern</td><td>ROI bestseller</td></tr>
+            <tr><td>9</td><td class="bold">Fleur — Flatwoven Washable Renaissance Grey/Beige</td><td class="num">363</td><td class="num">£72,202</td><td>Washable flatwoven</td><td>Strong cross-sell</td></tr>
+            <tr><td>10</td><td class="bold">Luma — Soft Cream Boho</td><td class="num">358</td><td class="num">£77,660</td><td>Soft boho</td><td>ROI-popular</td></tr>
+            <tr><td>11</td><td class="bold">Savanna — Flatwoven Washable Red Distressed</td><td class="num">342</td><td class="num">£53,723</td><td>Washable flatwoven</td><td>Colour entry point</td></tr>
+            <tr><td>12</td><td class="bold">Adeline — Soft Washable Cream Vintage</td><td class="num">329</td><td class="num">£73,612</td><td>Soft washable</td><td>Neutral premium</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="ok">✓ <strong>Washable flatwovens dominate first purchases.</strong> Zoe, Faro and Margot account for the top 3. The washable hook removes the biggest first-time buyer objection — it should lead every acquisition campaign, not just product pages.</div>
+  </div>
+
+  <!-- BASKET SIZE -->
+  <div class="section">
+    <div class="section-title">Basket Behaviour — How Many Items Do FTBs Order?</div>
+    <div class="cards-row cards-3" style="margin-bottom:14px;">
+      <div class="card card-dark">
+        <div class="card-label">Single item only</div>
+        <div class="card-value">~50%</div>
+        <div class="card-sub">One rug, no add-ons</div>
+        <div class="card-mom">Clear intent signal — lower AOV</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Rug + underlay</div>
+        <div class="card-value">~35%</div>
+        <div class="card-sub">Most common FTB add-on</div>
+        <div class="card-mom">Underlay: 9,704 orders in Nov alone</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Multi-item (2+ rugs)</div>
+        <div class="card-value">~15%</div>
+        <div class="card-sub">Rug + runner, or multi-room</div>
+        <div class="card-mom">Highest AOV — multi-room buyers</div>
+      </div>
+    </div>
+    <div class="wide-card">
+      <div class="wide-card-body" style="padding:14px 20px;">
+        <div class="klav-bar">
+          <div class="klav-seg" style="width:50%;background:var(--slate-dark);">SINGLE 50%</div>
+          <div class="klav-seg" style="width:35%;background:var(--accent);">RUG + UNDERLAY 35%</div>
+          <div class="klav-seg" style="width:15%;background:var(--accent-warm);">MULTI 15%</div>
+        </div>
+        <div style="font-size:12px;color:var(--text-muted);">Based on sample of 50 orders from 1 Nov 2025. Multi-item patterns: (1) same rug in two sizes, (2) rug + matching runner, (3) two rugs for different rooms in one session.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MONTHLY TRENDS -->
+  <div class="section">
+    <div class="section-title">Monthly Trends — First-Time Buyers &amp; Returning Rate</div>
+    <div class="wide-card">
+      <div class="wide-card-header">
+        <h3>Month-by-Month Breakdown</h3>
+        <span style="font-family:'Spline Sans Mono',monospace;font-size:11px;color:rgba(255,255,255,.6);">Jun 2025 – May 2026</span>
+      </div>
+      <div class="wide-card-body" style="padding:0;">
+        <table>
+          <thead>
+            <tr><th>Month</th><th class="num">Orders</th><th class="num">Gross Sales</th><th class="num">AOV</th><th class="num">Customers</th><th class="num">Returning</th><th class="num">FTBs (est.)</th><th class="num">Return Rate</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="bold">Jun 2025</td><td class="num">6,219</td><td class="num">£892,782</td><td class="num">£126.59</td><td class="num">5,768</td><td class="num">1,537</td><td class="num">4,231</td><td class="num">26.6%</td></tr>
+            <tr><td class="bold">Jul 2025</td><td class="num">8,963</td><td class="num">£1,138,984</td><td class="num">£116.33</td><td class="num">8,311</td><td class="num">2,112</td><td class="num">6,199</td><td class="num">25.4%</td></tr>
+            <tr><td class="bold">Aug 2025</td><td class="num">9,869</td><td class="num">£1,383,246</td><td class="num">£127.20</td><td class="num">9,124</td><td class="num">2,289</td><td class="num">6,835</td><td class="num">25.1%</td></tr>
+            <tr><td class="bold">Sep 2025</td><td class="num">10,262</td><td class="num">£1,581,553</td><td class="num">£137.32</td><td class="num">9,505</td><td class="num">2,501</td><td class="num">7,004</td><td class="num">26.3%</td></tr>
+            <tr><td class="bold">Oct 2025</td><td class="num">12,579</td><td class="num">£2,200,730</td><td class="num">£149.84</td><td class="num">11,632</td><td class="num">2,873</td><td class="num">8,759</td><td class="num">24.7%</td></tr>
+            <tr class="row-highlight"><td class="bold" style="color:var(--accent-warm);">Nov 2025 ★ Peak</td><td class="num bold">29,111</td><td class="num bold">£5,342,299</td><td class="num">£146.57</td><td class="num bold">26,799</td><td class="num">6,470</td><td class="num bold">20,329</td><td class="num">24.1%</td></tr>
+            <tr><td class="bold">Dec 2025</td><td class="num">13,317</td><td class="num">£2,070,868</td><td class="num">£133.34</td><td class="num">12,408</td><td class="num">3,497</td><td class="num">8,911</td><td class="num">28.2%</td></tr>
+            <tr><td class="bold">Jan 2026</td><td class="num">10,447</td><td class="num">£1,545,521</td><td class="num">£134.26</td><td class="num">9,701</td><td class="num">2,841</td><td class="num">6,860</td><td class="num">29.3%</td></tr>
+            <tr><td class="bold">Feb 2026</td><td class="num">7,977</td><td class="num">£1,236,459</td><td class="num">£139.80</td><td class="num">7,395</td><td class="num">2,070</td><td class="num">5,325</td><td class="num">28.0%</td></tr>
+            <tr><td class="bold">Mar 2026</td><td class="num">8,231</td><td class="num">£1,238,574</td><td class="num">£135.92</td><td class="num">7,567</td><td class="num">2,168</td><td class="num">5,399</td><td class="num">28.7%</td></tr>
+            <tr><td class="bold">Apr 2026</td><td class="num">8,079</td><td class="num">£1,203,136</td><td class="num">£133.10</td><td class="num">7,483</td><td class="num">2,332</td><td class="num">5,151</td><td class="num">31.2%</td></tr>
+            <tr><td class="bold">May 2026</td><td class="num">7,701</td><td class="num">£1,139,714</td><td class="num">£130.83</td><td class="num">7,079</td><td class="num">2,182</td><td class="num">4,897</td><td class="num">30.8%</td></tr>
+          </tbody>
+          <tfoot>
+            <tr><td class="bold">Total</td><td class="num bold">132,755</td><td class="num bold">£21.07M</td><td class="num bold">£136.63</td><td class="num bold">107,772</td><td class="num bold">26,872</td><td class="num bold">~80,900</td><td class="num bold">25.1%</td></tr>
+          </tfoot>
+        </table>
+      </div>
+    </div>
+    <div class="warn">★ <strong>Nov 2025 accounts for 22% of annual order volume in a single month.</strong> The Sep–Oct ramp (AOV £137–£150) is an underused early acquisition window — buying intent rises before Black Friday CPCs peak. Increasing acquisition spend in September would bring higher-quality FTBs at lower cost.</div>
+  </div>
+
+  <!-- NOVEMBER COHORT -->
+  <div class="section">
+    <div class="section-title">November 2025 Cohort — Repeat Purchase Analysis</div>
+    <div class="cards-row cards-4" style="margin-bottom:14px;">
+      <div class="card card-dark">
+        <div class="card-label">Nov FTBs (est.)</div>
+        <div class="card-value">20,329</div>
+        <div class="card-sub">new customers in Nov 2025</div>
+        <div class="card-mom">22% of annual FTB volume in one month</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Est. returned</div>
+        <div class="card-value">~3,250</div>
+        <div class="card-sub">~16% of the cohort</div>
+        <div class="card-mom"><span class="delta-dn">−9pts vs 25.1% annual avg</span></div>
+      </div>
+      <div class="card">
+        <div class="card-label">Still to retain</div>
+        <div class="card-value">~17,079</div>
+        <div class="card-sub">84% have not returned</div>
+        <div class="card-mom">Critical December window missed</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Cohort AOV</div>
+        <div class="card-value">£146.57</div>
+        <div class="card-sub">Nov monthly AOV</div>
+        <div class="card-mom">Higher than annual avg £136.63</div>
+      </div>
+    </div>
+
+    <div style="margin-bottom:14px;">
+      <div class="section-title" style="margin-bottom:12px;">Customer journeys — verified Nov cohort returners (GraphQL order histories)</div>
+      <div class="journey-card">
+        <div class="journey-header">
+          <span class="journey-name">Customer A · 3 orders</span>
+          <span class="tag">Natural / neutral collector</span>
+        </div>
+        <div class="journey-body">
+          <div class="journey-step">
+            <div class="journey-dot" style="background:var(--slate-dark);"></div>
+            <div><div class="journey-step-title">Rowe Terracotta Washable Runner + Underlay — £91.96</div><div class="journey-step-meta">1 Nov 2025 · First order · Terracotta colourway entry</div></div>
+          </div>
+          <div class="journey-gap">↓ 24 DAYS</div>
+          <div class="journey-step">
+            <div class="journey-dot" style="background:var(--accent);"></div>
+            <div><div class="journey-step-title">Zoe Flatwoven Beige Runner — £100</div><div class="journey-step-meta">25 Nov 2025 · Switched palette — terracotta → neutral beige</div></div>
+          </div>
+          <div class="journey-gap">↓ 98 DAYS</div>
+          <div class="journey-step">
+            <div class="journey-dot" style="background:var(--slate-light);"></div>
+            <div><div class="journey-step-title">Zoe Flatwoven Beige Runner (same rug) — £90</div><div class="journey-step-meta">3 Mar 2026 · Reordered identical product — different room or replacement</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="journey-card">
+        <div class="journey-header">
+          <span class="journey-name">Customer B · 3 orders</span>
+          <span class="tag">High-value Persian enthusiast</span>
+        </div>
+        <div class="journey-body">
+          <div class="journey-step">
+            <div class="journey-dot" style="background:var(--slate-dark);"></div>
+            <div><div class="journey-step-title">Leela Washable Blue Persian + Underlay — £259.96</div><div class="journey-step-meta">1 Nov 2025 09:13 · High-value first order</div></div>
+          </div>
+          <div class="journey-gap">↓ SAME DAY · 10 HRS LATER</div>
+          <div class="journey-step">
+            <div class="journey-dot" style="background:var(--accent);"></div>
+            <div><div class="journey-step-title">Dorothea Soft Washable Blue Regency + Underlay — £236</div><div class="journey-step-meta">1 Nov 2025 19:19 · Second room, same session. Total day-1 spend: £496</div></div>
+          </div>
+          <div class="journey-gap">↓ 35 DAYS</div>
+          <div class="journey-step">
+            <div class="journey-dot" style="background:var(--slate-light);"></div>
+            <div><div class="journey-step-title">Rani Multicolour Persian Runner + Underlay — £100</div><div class="journey-step-meta">6 Dec 2025 · Extended the collection with a runner</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="journey-card">
+        <div class="journey-header">
+          <span class="journey-name">Customer C · 2 orders</span>
+          <span class="tag">Slow returner · neutral palette</span>
+        </div>
+        <div class="journey-body">
+          <div class="journey-step">
+            <div class="journey-dot" style="background:var(--slate-dark);"></div>
+            <div><div class="journey-step-title">Faye Soft Washable Beige Geometric + Underlay — £171.96</div><div class="journey-step-meta">1 Nov 2025 · Mid-range first order</div></div>
+          </div>
+          <div class="journey-gap">↓ 120 DAYS</div>
+          <div class="journey-step">
+            <div class="journey-dot" style="background:var(--accent);"></div>
+            <div><div class="journey-step-title">Zoe Flatwoven Washable Beige — £155</div><div class="journey-step-meta">1 Mar 2026 · Stayed within neutral/washable. Different room.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="journey-card">
+        <div class="journey-header">
+          <span class="journey-name">Customer D · 3 orders</span>
+          <span class="tag">Fast mover · natural jute fan</span>
+        </div>
+        <div class="journey-body">
+          <div class="journey-step">
+            <div class="journey-dot" style="background:var(--slate-dark);"></div>
+            <div><div class="journey-step-title">Panama Natural Rustic Jute Rug — £197.32</div><div class="journey-step-meta">1 Nov 2025 · Natural / jute entry</div></div>
+          </div>
+          <div class="journey-gap">↓ 5 DAYS</div>
+          <div class="journey-step">
+            <div class="journey-dot" style="background:var(--accent);"></div>
+            <div><div class="journey-step-title">Laurel Natural Bordered Jute Rug — £168.78</div><div class="journey-step-meta">6 Nov 2025 · Second jute rug — different room, same aesthetic</div></div>
+          </div>
+          <div class="journey-gap">↓ 21 DAYS</div>
+          <div class="journey-step">
+            <div class="journey-dot" style="background:var(--slate-light);"></div>
+            <div><div class="journey-step-title">Faro Terracotta/Green Boho Runner — £55.85</div><div class="journey-step-meta">27 Nov 2025 · Branched into colour for a third space</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="warn">⚠️ <strong>84% of November cohort have not returned.</strong> Two patterns in those who did: (1) fast movers within days — multi-room project buyers spending £400–500 total; (2) slow returners at 90–120 days. The December window immediately post-purchase is the most critical retention moment and is currently underserved by email flows.</div>
+  </div>
+
+  <!-- AT A GLANCE -->
+  <div class="section">
+    <div class="section-title">First-Time Buyer Analysis — At a Glance</div>
+    <div class="wide-card">
+      <div class="wide-card-body" style="padding:0;">
+        <table>
+          <thead><tr><th>Topic / Metric</th><th class="num">Value</th><th>Key Insight</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td class="bold">FTBs (12m estimate)</td><td class="num bold">82,315</td><td>74.9% of all 109,923 customers</td><td><span class="delta-flat">→ Baseline established</span></td></tr>
+            <tr><td class="bold">Annual returning rate</td><td class="num bold">25.1%</td><td>75% of buyers never return — biggest lever</td><td><span class="delta-dn">⚠ Retention gap</span></td></tr>
+            <tr><td class="bold">Mobile conversion rate</td><td class="num bold">1.17%</td><td>vs 2.47% desktop — 88% of sessions on mobile</td><td><span class="delta-dn">⚠ Priority fix</span></td></tr>
+            <tr><td class="bold">#1 FTB acquisition channel</td><td class="num bold">Google Search</td><td>45,287 orders · £6.74M · highest intent</td><td><span class="delta-up">✓ Protect &amp; grow</span></td></tr>
+            <tr><td class="bold">Unattributed orders</td><td class="num bold">57%</td><td>No referrer — UTM hygiene critical</td><td><span class="delta-dn">⚠ Data gap</span></td></tr>
+            <tr><td class="bold">Top FTB product</td><td class="num bold">Zoe Washable Beige</td><td>1,844 orders Nov · washable is the conversion hook</td><td><span class="delta-up">✓ Lead with washable</span></td></tr>
+            <tr><td class="bold">ROI vs GB AOV</td><td class="num bold">£153 vs £127</td><td>Ireland spends 21% more per order</td><td><span class="delta-up">✓ Co-primary market</span></td></tr>
+            <tr><td class="bold">NI loyalty rate</td><td class="num bold">37.6%</td><td>Highest returning rate of all regions</td><td><span class="delta-up">✓ Most loyal market</span></td></tr>
+            <tr><td class="bold">NI AOV</td><td class="num bold">£119.38</td><td>Lowest AOV — upsell opportunity</td><td><span class="delta-dn">⚠ Basket opportunity</span></td></tr>
+            <tr><td class="bold">November 2025 cohort</td><td class="num bold">~16% returned</td><td>9pts below annual avg — Dec retention gap</td><td><span class="delta-dn">⚠ Needs flow</span></td></tr>
+            <tr><td class="bold">FTB basket: rug + underlay</td><td class="num bold">~35%</td><td>Underlay is the #1 FTB add-on</td><td><span class="delta-up">✓ Bundling works</span></td></tr>
+            <tr><td class="bold">Nov 2025 peak</td><td class="num bold">29,111 orders</td><td>22% of annual volume in one month</td><td><span class="delta-flat">→ Plan Sep–Oct ramp</span></td></tr>
+            <tr><td class="bold">Sep–Oct AOV</td><td class="num bold">£137–£150</td><td>Rising intent window before BF noise peaks</td><td><span class="delta-up">✓ Invest early</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+</div>
+<div class="report-footer">kukoon rugs · first-time buyer analysis · jun 2025 – jun 2026 · internal use only</div>
+</body>
+</html>
